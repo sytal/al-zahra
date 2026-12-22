@@ -1,58 +1,126 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Al Zahra Institute
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Online institute platform for **Al Zahra Institute**: a public website for articles, research, courses and resources, a student area with course progress and certificates, and a Filament admin panel to manage everything.
 
-## About Laravel
+Repository: `sytal/al-zahra` (public) · Branch for the public pages: `phase-1-public-pages`
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Screenshots
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+**Home page**
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+![Home page](docs/screenshots/01-home.png)
 
-## Learning Laravel
+**Admin login**
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+![Admin login](docs/screenshots/02-admin-login.png)
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+**Admin dashboard**
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+![Admin dashboard](docs/screenshots/03-admin-dashboard.png)
 
-## Agentic Development
+**Admin: articles**
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+![Admin: articles](docs/screenshots/04-admin-articles.png)
+
+**Admin: courses**
+
+![Admin: courses](docs/screenshots/05-admin-courses.png)
+
+
+## Features
+
+- **Articles** with categories, tags and publishing workflow
+- **Research papers** and downloadable **resources**
+- **Courses** with lessons, enrollments and per-lesson progress
+- **Consultations**: visitors request a consultation, admins respond
+- **Certificates**: PDF generation (DomPDF) with a verification code
+- **Directors / team** profiles, contact messages, newsletter subscribers
+- **Multi-language** content: English, Urdu, Hindi, Farsi and Roman Urdu (RTL aware)
+- Roles and permissions (director, admin, editor, student), activity log, media library, sitemap generation
+- Admin panel at `/admin` (Filament)
+
+## Tech stack
+
+Laravel 13 · PHP 8.3 · Livewire 4 · Filament 5 · Tailwind CSS 4 · Vite · Spatie packages (permission, medialibrary, activitylog, sitemap, translatable) · barryvdh/laravel-dompdf · SQLite by default
+
+## Getting started
+
+### Requirements
+
+- PHP 8.3+ with the usual Laravel extensions (`mbstring`, `xml`, `curl`, `zip`, `gd`, `intl`, `bcmath`, `pdo_sqlite`)
+- Composer 2
+- Node.js 20+ and npm
+- SQLite (no server needed)
+
+### Clone and install
 
 ```bash
-composer require laravel/boost --dev
+git clone https://github.com/sytal/al-zahra.git al-zahra
+cd al-zahra
 
-php artisan boost:install
+composer install
+npm install
+
+cp .env.example .env
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### Database (SQLite)
 
-## Contributing
+The default `.env` uses SQLite. Create the file once:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+touch database/database.sqlite
+```
 
-## Code of Conduct
+### Migrate and seed
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+php artisan migrate --seed
+```
 
-## Security Vulnerabilities
+### Run
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+php artisan serve          # http://127.0.0.1:8001
+npm run dev                # Vite dev server on port 5101 (hot reload)
+# or build assets once:
+# npm run build
+```
 
-## License
+`php artisan serve` already uses port **8001** because `.env` contains `SERVER_PORT=8001`. See [Ports](#ports).
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Open <http://127.0.0.1:8001> for the site and <http://127.0.0.1:8001/admin/login> for the admin panel.
+
+## Default logins (local demo data)
+
+Created by `php artisan migrate --seed`. **Change these before any real deployment.**
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | `admin@alzahra.institute` | `password` |
+| Director | `director@alzahra.institute` | `password` |
+| Editor | `editor@alzahra.institute` | `password` |
+| Student | `student@alzahra.institute` | `password` |
+
+## Ports
+
+Every project in this workspace has its own fixed port, so they can all run at the same time.
+
+| Service | Port |
+|---|---|
+| Laravel (`php artisan serve`) | 8001 |
+| Vite dev server | 5101 |
+
+## Useful commands
+
+```bash
+php artisan test                      # Pest tests
+php artisan sitemap:generate          # regenerate sitemap.xml
+php artisan storage:link              # public storage symlink (uploads)
+composer run dev                      # server + queue + logs + vite together
+```
+
+## Project standards
+
+Architecture rules, naming, folder structure and the module list are written down in `docs/CLAUDE.md` and `.claude/rules/`.
